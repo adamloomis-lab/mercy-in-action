@@ -1,0 +1,6 @@
+node_modules
+dist
+_mirror
+.netlify
+.DS_Store
+*.log

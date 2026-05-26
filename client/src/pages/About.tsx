@@ -1,0 +1,167 @@
+import { Link } from "wouter";
+import { media } from "../lib/media";
+import { give } from "../lib/config";
+import { useSeo } from "../lib/seo";
+import PageHero from "../components/PageHero";
+import Reveal from "../components/Reveal";
+
+const beliefs = [
+  {
+    n: "1",
+    title: "Faith-Driven",
+    text: "Everything we do flows from our faith in Jesus Christ. We believe the Gospel is the ultimate answer to poverty, injustice, and hopelessness.",
+  },
+  {
+    n: "2",
+    title: "Radical Stewardship",
+    text: "With only 2–3% overhead, we ensure that virtually every dollar reaches the field. 100% of our board members volunteer their time.",
+  },
+  {
+    n: "3",
+    title: "Local Leadership",
+    text: "We invest in local leaders like Mama Jane Nuthu, Pastors Sasha and Sara Vijakic, and the Mehmood family — empowering communities to sustain their own transformation.",
+  },
+];
+
+export default function About() {
+  useSeo({
+    title: "About Us | Mercy in Action International",
+    description:
+      "The story of Mercy in Action International — a 501(c)3 Christian nonprofit founded in 2001 by Bob and Ruby Hoke, serving the lost and forgotten across Kenya, Serbia, and Pakistan.",
+    path: "/about",
+    image: media.heroAbout,
+  });
+
+  return (
+    <>
+      <PageHero
+        image={media.heroAbout}
+        headline="About Us"
+        subheadline="The story of Mercy in Action International — from a calling to a movement."
+      />
+
+      {/* Our Story */}
+      <section className="bg-white section-padding">
+        <div className="container-x grid gap-10 lg:grid-cols-12 items-center">
+          <Reveal className="lg:col-span-7 order-2 lg:order-1">
+            <hr className="gold-line" />
+            <h2 className="text-3xl md:text-4xl font-bold">Our Story</h2>
+            <div className="mt-5 space-y-4 text-[#444] leading-relaxed">
+              <p>
+                Mercy in Action International exists to share the love of Jesus in both
+                word and action — reaching people in places where hope is scarce and the
+                need is great.
+              </p>
+              <p>
+                Since 2001, we've had the privilege of serving children and families in
+                some of the most vulnerable communities in East Africa and beyond. From
+                feeding hungry children in Nairobi, to providing safe homes for orphans,
+                to placing Bibles into the hands of pastors in remote villages, every
+                effort is rooted in one mission: to see lives transformed by the Gospel.
+              </p>
+              <p>
+                What makes this work possible is a deep commitment to stewardship. Our
+                board and team serve on a volunteer basis and cover their own travel
+                expenses, allowing nearly every dollar given to go directly to the field
+                — where it matters most.
+              </p>
+              <p>
+                We believe that meeting practical needs opens the door for lasting
+                change. Through food, education, medical care, church planting, and the
+                distribution of God's Word, we are seeing lives restored, communities
+                strengthened, and hope take root.
+              </p>
+              <p>
+                Mercy in Action International is an IRS-approved 501(c)(3) nonprofit
+                organization, headquartered in Jefferson, Ohio.
+              </p>
+            </div>
+          </Reveal>
+          <Reveal className="lg:col-span-5 order-1 lg:order-2" delay={120}>
+            <figure>
+              <img
+                src={media.bobRubyMamaJane}
+                alt="Bob and Ruby Hoke, Founders & CEO, with Mama Jane Nuthu"
+                className="rounded-lg w-full object-cover"
+              />
+              <figcaption className="mt-2 text-sm text-[#888]">
+                Bob and Ruby Hoke, Founders &amp; CEO, with Mama Jane Nuthu
+              </figcaption>
+            </figure>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* What We Believe */}
+      <section className="bg-[#F7F5F2] section-padding">
+        <div className="container-x">
+          <Reveal className="text-center max-w-2xl mx-auto mb-12">
+            <hr className="gold-line center" />
+            <h2 className="text-3xl md:text-4xl font-bold">What We Believe</h2>
+          </Reveal>
+          <div className="grid gap-6 md:grid-cols-3">
+            {beliefs.map((b, i) => (
+              <Reveal key={b.n} delay={i * 80}>
+                <div className="bg-white rounded-lg p-8 h-full border border-[#E5E2DD]">
+                  <div className="text-[#C9A84C] text-4xl font-bold font-heading">
+                    {b.n}
+                  </div>
+                  <h3 className="mt-3 text-xl font-bold">{b.title}</h3>
+                  <p className="mt-3 text-[#555] leading-relaxed">{b.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Our Board */}
+      <section className="bg-white section-padding">
+        <div className="container-x grid gap-10 lg:grid-cols-12 items-center">
+          <Reveal className="lg:col-span-6">
+            <img src={media.board} alt="The MIA board of directors" className="rounded-lg w-full object-cover" />
+          </Reveal>
+          <Reveal className="lg:col-span-6" delay={120}>
+            <hr className="gold-line" />
+            <h2 className="text-3xl md:text-4xl font-bold">Our Board</h2>
+            <div className="mt-5 space-y-4 text-[#444] leading-relaxed">
+              <p>
+                Mercy in Action International is governed by a dedicated board of
+                directors who donate 100% of their time. Every board member is a
+                committed Christian who shares the vision of serving the lost and
+                forgotten.
+              </p>
+              <p>
+                The board provides strategic oversight, financial accountability, and
+                spiritual guidance to ensure that MIA remains faithful to its mission and
+                responsible with every dollar entrusted to us.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Join the Mission */}
+      <section className="bg-[#1A1A1A] text-white section-padding">
+        <div className="container-x max-w-3xl text-center">
+          <Reveal>
+            <hr className="gold-line center" />
+            <h2 className="text-3xl md:text-4xl font-bold">Join the Mission</h2>
+            <p className="mt-4 text-white/80 leading-relaxed">
+              Whether through prayer, giving, or partnership — you can be part of the
+              story God is writing through Mercy in Action.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-4 justify-center">
+              <a href={give.general} target="_blank" rel="noopener noreferrer" className="btn-gold">
+                Give Today
+              </a>
+              <Link href="/contact" className="btn-outline-white">
+                Get in Touch
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </>
+  );
+}
