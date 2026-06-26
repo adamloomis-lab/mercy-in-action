@@ -114,12 +114,12 @@ export default function Footer() {
           <span>
             Website by{" "}
             <a
-              href="https://adamloomis.online"
+              href="https://adamloomismarketing.com"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[#C9A84C] transition-colors"
             >
-              AdamLoomis.online
+              Adam Loomis Marketing
             </a>
           </span>
         </div>
