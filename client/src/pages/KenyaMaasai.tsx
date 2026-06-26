@@ -7,6 +7,7 @@ import ImpactStats from "../components/ImpactStats";
 import DonationCard from "../components/DonationCard";
 import ImageGallery from "../components/ImageGallery";
 import Scripture from "../components/Scripture";
+import Brand from "../components/Brand";
 
 const gallery = [
   { src: media.bomaMinistry, alt: "Boma ministry in the bush" },
@@ -50,21 +51,21 @@ export default function KenyaMaasai() {
                 the Gospel.
               </p>
               <p>
-                Mercy in Action's bush ministry partners with Firewind Ministries, and
+                <Brand>Mercy in Action</Brand>'s bush ministry partners with Firewind Ministries, and
                 travels into these remote areas to plant churches, share the Gospel, and
                 build relationships with Maasai communities.
               </p>
               <p>
                 What began as a single church plant has grown into a network of bush
-                congregations, each led by a trained Maasai pastor. MIA helps provide
-                funding for pastoral training and Bibles in the Maasai (May) language.
+                congregations, each led by a trained Maasai pastor. <Brand>MIA</Brand> helps provide
+                funding for pastoral training and Bibles for the Maasai churches and schools.
               </p>
             </div>
           </Reveal>
           <Reveal className="lg:col-span-5" delay={120}>
             <figure>
               <img src={media.bobAndChurch} alt="Bob with a Maasai bush church congregation" className="rounded-lg w-full object-cover" />
-              <figcaption className="mt-2 text-sm text-[#888]">
+              <figcaption className="mt-2 text-sm text-[#767676]">
                 Bob with a Maasai bush church congregation
               </figcaption>
             </figure>
@@ -74,7 +75,7 @@ export default function KenyaMaasai() {
 
       <ImpactStats
         stats={[
-          { number: 50000, suffix: "+", label: "Bibles Distributed" },
+          { number: 20000, suffix: "+", label: "Bibles Distributed" },
           { number: 50, suffix: "+", label: "Girls Rescued" },
           { number: 25, suffix: "+", label: "Years in the Bush" },
         ]}
@@ -96,9 +97,9 @@ export default function KenyaMaasai() {
                 10 or 11 to be married off for a bride price of cattle.
               </p>
               <p>
-                MIA supports a girls' rescue school — built on the generous and
+                <Brand>MIA</Brand> supports a girls' rescue school — built on the generous and
                 compassionate legacy of Ruth Hoke — that provides a place of safety for
-                girls fleeing these realities. Today, 50 girls in grades 4-8 are living
+                girls fleeing these realities. Today, 50 girls in grades 4-6 are living
                 here — protected, cared for, and given the chance to simply be children
                 again. At the school, they receive education, housing, daily meals, and
                 Christian discipleship, opening the door to a future that once felt

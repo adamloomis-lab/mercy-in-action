@@ -5,6 +5,7 @@ import { phones } from "../lib/config";
 import { useSeo } from "../lib/seo";
 import PageHero from "../components/PageHero";
 import Reveal from "../components/Reveal";
+import Brand from "../components/Brand";
 
 const regions = [
   { country: "Kenya", note: "MCDC & Maasai Bush" },
@@ -111,7 +112,7 @@ export default function Contact() {
                 <div className="bg-[#F7F5F2] border border-[#E5E2DD] rounded-lg p-6">
                   <h3 className="font-bold">Tax Information</h3>
                   <p className="mt-2 text-[#555] leading-relaxed">
-                    Mercy in Action International is a registered 501(c)3 nonprofit
+                    <Brand>Mercy in Action International</Brand> is a registered 501(c)3 nonprofit
                     organization. All donations are tax-deductible to the fullest extent of
                     the law. EIN available upon request.
                   </p>
@@ -169,7 +170,7 @@ export default function Contact() {
                           type="text"
                           required
                           placeholder="Your name"
-                          className="w-full rounded-md border border-[#DDD] bg-white px-4 py-3 focus:outline-none focus:border-[#C9A84C]"
+                          className="w-full rounded-md border border-[#DDD] bg-white px-4 py-3 focus-visible:outline-none focus:border-[#C9A84C]"
                         />
                       </div>
                       <div>
@@ -182,7 +183,7 @@ export default function Contact() {
                           type="email"
                           required
                           placeholder="your@email.com"
-                          className="w-full rounded-md border border-[#DDD] bg-white px-4 py-3 focus:outline-none focus:border-[#C9A84C]"
+                          className="w-full rounded-md border border-[#DDD] bg-white px-4 py-3 focus-visible:outline-none focus:border-[#C9A84C]"
                         />
                       </div>
                     </div>
@@ -195,7 +196,7 @@ export default function Contact() {
                         name="subject"
                         type="text"
                         placeholder="How can we help?"
-                        className="w-full rounded-md border border-[#DDD] bg-white px-4 py-3 focus:outline-none focus:border-[#C9A84C]"
+                        className="w-full rounded-md border border-[#DDD] bg-white px-4 py-3 focus-visible:outline-none focus:border-[#C9A84C]"
                       />
                     </div>
                     <div>
@@ -208,7 +209,7 @@ export default function Contact() {
                         rows={6}
                         required
                         placeholder="Your message..."
-                        className="w-full rounded-md border border-[#DDD] bg-white px-4 py-3 focus:outline-none focus:border-[#C9A84C]"
+                        className="w-full rounded-md border border-[#DDD] bg-white px-4 py-3 focus-visible:outline-none focus:border-[#C9A84C]"
                       />
                     </div>
                     <div>
@@ -220,7 +221,7 @@ export default function Contact() {
                         name="phone"
                         type="tel"
                         placeholder="(555) 555-5555"
-                        className="w-full rounded-md border border-[#DDD] bg-white px-4 py-3 focus:outline-none focus:border-[#C9A84C]"
+                        className="w-full rounded-md border border-[#DDD] bg-white px-4 py-3 focus-visible:outline-none focus:border-[#C9A84C]"
                       />
                     </div>
                     {error && (
@@ -255,7 +256,7 @@ export default function Contact() {
             {regions.map((r) => (
               <div key={r.country} className="bg-white border border-[#E5E2DD] rounded-lg p-6 text-center">
                 <p className="text-xl font-bold">{r.country}</p>
-                <p className="mt-1 text-[#888] text-sm">{r.note}</p>
+                <p className="mt-1 text-[#767676] text-sm">{r.note}</p>
               </div>
             ))}
           </div>

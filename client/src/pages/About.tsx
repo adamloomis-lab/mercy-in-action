@@ -4,6 +4,7 @@ import { give } from "../lib/config";
 import { useSeo } from "../lib/seo";
 import PageHero from "../components/PageHero";
 import Reveal from "../components/Reveal";
+import Brand from "../components/Brand";
 
 const beliefs = [
   {
@@ -37,7 +38,11 @@ export default function About() {
       <PageHero
         image={media.heroAbout}
         headline="About Us"
-        subheadline="The story of Mercy in Action International — from a calling to a movement."
+        subheadline={
+          <>
+            The story of <Brand>Mercy in Action International</Brand> — from a calling to a movement.
+          </>
+        }
       />
 
       {/* Our Story */}
@@ -48,16 +53,16 @@ export default function About() {
             <h2 className="text-3xl md:text-4xl font-bold">Our Story</h2>
             <div className="mt-5 space-y-4 text-[#444] leading-relaxed">
               <p>
-                Mercy in Action International exists to share the love of Jesus in both
+                <Brand>Mercy in Action International</Brand> exists to share the love of Jesus in both
                 word and action — reaching people in places where hope is scarce and the
                 need is great.
               </p>
               <p>
                 Since 2001, we've had the privilege of serving children and families in
                 some of the most vulnerable communities in East Africa and beyond. From
-                feeding hungry children in Nairobi, to providing safe homes for orphans,
-                to placing Bibles into the hands of pastors in remote villages, every
-                effort is rooted in one mission: to see lives transformed by the Gospel.
+                feeding hungry street children in Nairobi, Kenya, to providing safe homes
+                for orphans, to placing Bibles into the hands of pastors in remote villages,
+                every effort is rooted in one mission: to see lives transformed by the Gospel.
               </p>
               <p>
                 What makes this work possible is a deep commitment to stewardship. Our
@@ -72,8 +77,8 @@ export default function About() {
                 strengthened, and hope take root.
               </p>
               <p>
-                Mercy in Action International is an IRS-approved 501(c)(3) nonprofit
-                organization, headquartered in Jefferson, Ohio.
+                <Brand>Mercy in Action International</Brand> is an IRS-approved 501(c)(3) nonprofit
+                organization.
               </p>
             </div>
           </Reveal>
@@ -84,7 +89,7 @@ export default function About() {
                 alt="Bob and Ruby Hoke, Founders & CEO, with Mama Jane Nuthu"
                 className="rounded-lg w-full object-cover"
               />
-              <figcaption className="mt-2 text-sm text-[#888]">
+              <figcaption className="mt-2 text-sm text-[#767676]">
                 Bob and Ruby Hoke, Founders &amp; CEO, with Mama Jane Nuthu
               </figcaption>
             </figure>
@@ -119,21 +124,21 @@ export default function About() {
       <section className="bg-white section-padding">
         <div className="container-x grid gap-10 lg:grid-cols-12 items-center">
           <Reveal className="lg:col-span-6">
-            <img src={media.board} alt="The MIA board of directors" className="rounded-lg w-full object-cover" />
+            <img src={media.board} alt="MIA board of directors" className="rounded-lg w-full object-cover" />
           </Reveal>
           <Reveal className="lg:col-span-6" delay={120}>
             <hr className="gold-line" />
             <h2 className="text-3xl md:text-4xl font-bold">Our Board</h2>
             <div className="mt-5 space-y-4 text-[#444] leading-relaxed">
               <p>
-                Mercy in Action International is governed by a dedicated board of
+                <Brand>Mercy in Action International</Brand> is governed by a dedicated board of
                 directors who donate 100% of their time. Every board member is a
-                committed Christian who shares the vision of serving the lost and
+                committed follower of Jesus who shares the vision of serving the lost and
                 forgotten.
               </p>
               <p>
                 The board provides strategic oversight, financial accountability, and
-                spiritual guidance to ensure that MIA remains faithful to its mission and
+                spiritual guidance to ensure that <Brand>MIA</Brand> remains faithful to its mission and
                 responsible with every dollar entrusted to us.
               </p>
             </div>
@@ -149,7 +154,7 @@ export default function About() {
             <h2 className="text-3xl md:text-4xl font-bold">Join the Mission</h2>
             <p className="mt-4 text-white/80 leading-relaxed">
               Whether through prayer, giving, or partnership — you can be part of the
-              story God is writing through Mercy in Action.
+              story God is writing through <Brand>Mercy in Action</Brand>.
             </p>
             <div className="mt-7 flex flex-wrap gap-4 justify-center">
               <a href={give.general} target="_blank" rel="noopener noreferrer" className="btn-gold">

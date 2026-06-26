@@ -6,6 +6,7 @@ import Reveal from "../components/Reveal";
 import DonationCard from "../components/DonationCard";
 import ImageGallery from "../components/ImageGallery";
 import Scripture from "../components/Scripture";
+import Brand from "../components/Brand";
 
 const serbiaGallery = [
   { src: media.serbiaChurch, alt: "Church in Serbia" },
@@ -47,10 +48,11 @@ export default function GlobalOutreach() {
             <hr className="gold-line" />
             <h2 className="text-3xl md:text-4xl font-bold">Serbia</h2>
             <p className="mt-5 text-[#444] leading-relaxed">
-              Mercy in Action partners with local Serbian pastors, Sasha and Sara
+              <Brand>Mercy in Action</Brand> partners with local Serbian pastors, Sasha and Sara
               Vijakic, to support church planting, pastoral training, and community
-              outreach. MIA provides financial support to these courageous leaders who are
-              building the church in difficult soil.
+              outreach. <Brand>MIA</Brand> provides financial support to these courageous leaders who are
+              building the church in difficult soil. This is the only evangelical church
+              in a city of over 110,000 people.
             </p>
             <div className="mt-7">
               <a href={give.serbia} target="_blank" rel="noopener noreferrer" className="btn-gold">
@@ -61,7 +63,7 @@ export default function GlobalOutreach() {
           <Reveal className="lg:col-span-5" delay={120}>
             <figure>
               <img src={media.serbiaCrowd} alt="A growing congregation in Serbia" className="rounded-lg w-full object-cover" />
-              <figcaption className="mt-2 text-sm text-[#888]">
+              <figcaption className="mt-2 text-sm text-[#767676]">
                 A growing congregation in Serbia
               </figcaption>
             </figure>
@@ -86,7 +88,7 @@ export default function GlobalOutreach() {
           <Reveal className="lg:col-span-5">
             <figure>
               <img src={media.mehmoods} alt="The Mehmood family — MIA's partners in Pakistan" className="rounded-lg w-full object-cover" />
-              <figcaption className="mt-2 text-sm text-[#888]">
+              <figcaption className="mt-2 text-sm text-[#767676]">
                 The Mehmood family — MIA's partners in Pakistan
               </figcaption>
             </figure>
@@ -102,7 +104,7 @@ export default function GlobalOutreach() {
                 life-threatening.
               </p>
               <p>
-                Mercy in Action partners with Asher and Anita Mehmood, who are based in
+                <Brand>Mercy in Action</Brand> partners with Asher and Anita Mehmood, who are based in
                 the United States, and work closely with a dedicated team of pastors and
                 church leaders serving communities throughout Pakistan. Together, they are
                 advancing the Gospel in powerful and practical ways.
@@ -115,7 +117,7 @@ export default function GlobalOutreach() {
                 as new believers gather, grow, and share their faith.
               </p>
               <p>
-                MIA helps support these ministries by providing food for struggling
+                <Brand>MIA</Brand> helps support these ministries by providing food for struggling
                 families, textbooks for students, and Bibles for new believers. Through
                 these combined efforts, lives are being transformed—both physically and
                 spiritually—as the light of the Gospel continues to shine in some of the

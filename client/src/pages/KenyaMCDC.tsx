@@ -1,5 +1,5 @@
-import { Link } from "wouter";
-import { Utensils, GraduationCap, Home, Award, Wrench, HeartPulse } from "lucide-react";
+import { Award, Wrench, HeartPulse } from "lucide-react";
+import type { ReactNode } from "react";
 import { media } from "../lib/media";
 import { give } from "../lib/config";
 import { useSeo } from "../lib/seo";
@@ -8,12 +8,15 @@ import Reveal from "../components/Reveal";
 import ImpactStats from "../components/ImpactStats";
 import DonationCard from "../components/DonationCard";
 import ImageGallery from "../components/ImageGallery";
+import Brand from "../components/Brand";
 
-const imageCards = [
+type Card = { img?: string; Icon?: typeof Award; title: string; text: ReactNode };
+
+const imageCards: Card[] = [
   {
     img: media.children3,
     title: "Daily Feeding Program",
-    text: "Over 900 children receive nutritious meals every day. For many, this is their only reliable meal.",
+    text: "Over 900 children receive two hot nutritious meals every day. For many, these are their only reliable meals.",
   },
   {
     img: media.children4,
@@ -27,11 +30,16 @@ const imageCards = [
   },
 ];
 
-const iconCards = [
+const iconCards: Card[] = [
   {
     Icon: Award,
     title: "University Scholarships",
-    text: "MIA sponsors promising MCDC graduates through high school and university, breaking the cycle of poverty.",
+    text: (
+      <>
+        <Brand>MIA</Brand> sponsors promising MCDC graduates through college and university,
+        breaking the cycle of poverty.
+      </>
+    ),
   },
   {
     Icon: Wrench,
@@ -93,7 +101,7 @@ export default function KenyaMCDC() {
               </p>
               <p>
                 The Mathare Child Development Centre (MCDC) was established with the help
-                of Mercy in Action to provide a safe haven for these children. What began
+                of <Brand>Mercy in Action</Brand> to provide a safe haven for these children. What began
                 as a small feeding program has grown into a comprehensive campus that
                 includes a school, orphanage, dormitories, a feeding program, and
                 vocational training.
@@ -102,14 +110,14 @@ export default function KenyaMCDC() {
                 Under the tireless leadership of Mama Jane Nuthu, MCDC feeds over 900
                 children daily, provides education from preschool through grade 12, and
                 houses orphans who have nowhere else to go. Many MCDC graduates have gone
-                on to high school and university through MIA's scholarship program.
+                on to college and university through <Brand>MIA</Brand>'s scholarship program.
               </p>
             </div>
           </Reveal>
           <Reveal className="lg:col-span-5" delay={120}>
             <figure>
               <img src={media.mcdcBuilding} alt="The MCDC campus in Mathare Valley, Nairobi" className="rounded-lg w-full object-cover" />
-              <figcaption className="mt-2 text-sm text-[#888]">
+              <figcaption className="mt-2 text-sm text-[#767676]">
                 The MCDC campus in Mathare Valley, Nairobi
               </figcaption>
             </figure>
@@ -120,7 +128,7 @@ export default function KenyaMCDC() {
       <ImpactStats
         stats={[
           { number: 900, suffix: "+", label: "Children Fed Daily" },
-          { number: 80, suffix: "+", label: "Orphans Housed" },
+          { number: 95, suffix: "+", label: "Orphans Housed" },
           { number: 14, label: "Grade Levels" },
           { number: 24, suffix: "+", label: "Years Serving" },
         ]}
@@ -141,7 +149,7 @@ export default function KenyaMCDC() {
             {imageCards.map((c, i) => (
               <Reveal key={c.title} delay={i * 80}>
                 <div className="bg-[#1A1A1A] rounded-lg overflow-hidden h-full border border-white/10">
-                  <img src={c.img} alt={c.title} className="aspect-[4/3] w-full object-cover" />
+                  {c.img && <img src={c.img} alt={c.title} className="aspect-[4/3] w-full object-cover" />}
                   <div className="p-6">
                     <h3 className="text-xl font-bold">{c.title}</h3>
                     <p className="mt-2 text-white/70 leading-relaxed">{c.text}</p>
@@ -155,7 +163,7 @@ export default function KenyaMCDC() {
               <Reveal key={c.title} delay={i * 80}>
                 <div className="bg-[#1A1A1A] rounded-lg p-7 h-full border border-white/10">
                   <div className="w-12 h-12 rounded-full bg-[#C9A84C]/15 flex items-center justify-center text-[#C9A84C]">
-                    <c.Icon size={24} />
+                    {c.Icon && <c.Icon size={24} />}
                   </div>
                   <h3 className="mt-4 text-xl font-bold">{c.title}</h3>
                   <p className="mt-2 text-white/70 leading-relaxed">{c.text}</p>
@@ -163,27 +171,6 @@ export default function KenyaMCDC() {
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Emergency strip */}
-      <section className="bg-[#C0392B] text-white section-padding">
-        <div className="container-x max-w-3xl text-center">
-          <h2 className="text-3xl md:text-4xl font-bold">Emergency: Flood Damage</h2>
-          <p className="mt-4 text-white/90 leading-relaxed">
-            Recent flooding has destroyed the boys' dormitory and the campus perimeter
-            wall, displacing over 40 boys. We urgently need funds to rebuild and restore
-            safety for these children. The estimated cost for repairs is significant, and
-            every dollar goes directly to reconstruction.
-          </p>
-          <a
-            href={give.floodRelief}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center mt-6 bg-white text-[#C0392B] font-semibold uppercase tracking-wider text-sm rounded-md px-8 py-3.5 hover:bg-white/90 transition-colors"
-          >
-            Donate to Flood Relief
-          </a>
         </div>
       </section>
 
@@ -211,7 +198,7 @@ export default function KenyaMCDC() {
             </h2>
             <div className="mt-5 space-y-4 text-[#444] leading-relaxed">
               <p>
-                MIA's scholarship program has sent dozens of MCDC graduates to vocational
+                <Brand>MIA</Brand>'s scholarship program has sent dozens of MCDC graduates to vocational
                 schools and university. These young men and women are the first in their
                 families to receive higher education — and they are transforming their
                 communities as a result.
@@ -241,10 +228,10 @@ export default function KenyaMCDC() {
             <hr className="gold-line center" />
             <h2 className="text-3xl md:text-4xl font-bold">Support MCDC</h2>
           </Reveal>
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2 max-w-4xl mx-auto">
             <DonationCard
               title="MCDC Feeding Program"
-              description="Feed over 900 children daily. For many, this is their only meal. Your gift provides nutrition and hope."
+              description="Feed two hot meals to over 900 children daily in Mathare Valley. For many, these are their only reliable meals."
               image={media.children3}
               donateLink={give.mcdcFeeding}
             />
@@ -253,13 +240,6 @@ export default function KenyaMCDC() {
               description="Help rebuild and maintain the dormitories that house orphans who have no other home."
               image={media.dormitory1}
               donateLink={give.mcdcDorm}
-            />
-            <DonationCard
-              title="Flood Relief"
-              description="Emergency funds to rebuild the boys' dormitory and campus wall destroyed by recent flooding."
-              image={media.slums3}
-              donateLink={give.floodRelief}
-              buttonLabel="Give Now — Urgent"
             />
           </div>
         </div>

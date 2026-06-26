@@ -22,6 +22,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* Older-donor readability: bump root from 16px → 18px so all rem-based
+     sizes (text-sm/base/lg…) scale up proportionally site-wide. */
+  font-size: 18px;
 }
 
 body {
@@ -29,10 +32,28 @@ body {
   color: var(--foreground);
   background: var(--background);
   -webkit-font-smoothing: antialiased;
+  line-height: 1.65;
+}
+
+p {
+  line-height: 1.7;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
+}
+
+/* Brand mention styling (per brand guideline: ALL CAPS, bold, italic) */
+.brand {
+  font-weight: 700;
+  font-style: italic;
+  text-transform: uppercase;
+}
+
+/* Hero H1: match the logo's bold italic condensed sans-serif */
+.hero-title {
+  font-family: "Oswald", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.01em;
 }
 
 /* ---- Brand components ---- */
@@ -125,6 +146,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 .reveal.in { opacity: 1; transform: none; }
 
+/* WCAG 2.4.7 keyboard focus */
+*:focus-visible {
+  outline: 2px solid #C9A84C;
+  outline-offset: 3px;
+}
+
 @keyframes kenburns {
   from { transform: scale(1); }
   to { transform: scale(1.08); }
@@ -142,3 +169,12 @@ h1, h2, h3, h4, h5, h6 {
   50% { transform: translateY(8px); }
 }
 .animate-bounce-down { animation: bounce-down 2s ease-in-out infinite; }
+
+/* WCAG 2.3.3 prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

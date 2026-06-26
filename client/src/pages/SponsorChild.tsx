@@ -125,14 +125,14 @@ function ChildCard({ child }: { child: Child }) {
         </div>
       </div>
       <div className="p-5 flex flex-col flex-1">
-        <p className="text-sm text-[#888]">
+        <p className="text-sm text-[#767676]">
           {child.id} · {child.grade}
         </p>
         <p className="mt-2 text-sm text-[#555] leading-relaxed flex-1">{child.bio}</p>
         <div className="mt-4 flex items-center justify-between">
           <span className="text-[#1a1a1a] font-bold">
             {price}
-            <span className="text-[#888] text-sm font-normal">/month</span>
+            <span className="text-[#767676] text-sm font-normal">/month</span>
           </span>
           {child.sponsored ? (
             <span className="italic text-[#C9A84C]">Thank you!</span>
@@ -203,7 +203,7 @@ export default function SponsorChild() {
           <Reveal className="text-center max-w-2xl mx-auto mb-10">
             <hr className="gold-line center" />
             <h2 className="text-3xl md:text-4xl font-bold">Elementary Students</h2>
-            <p className="mt-2 text-[#888]">Preschool through Grade 6</p>
+            <p className="mt-2 text-[#767676]">Preschool through Grade 6</p>
             <p className="mt-1 text-[#C9A84C] text-2xl font-bold">$25/month</p>
             <p className="mt-2 text-[#555]">{elemOpen} children waiting for a sponsor</p>
           </Reveal>
@@ -221,7 +221,7 @@ export default function SponsorChild() {
           <Reveal className="text-center max-w-2xl mx-auto mb-10">
             <hr className="gold-line center" />
             <h2 className="text-3xl md:text-4xl font-bold">Junior High &amp; High School</h2>
-            <p className="mt-2 text-[#888]">Grade 7 through Grade 12</p>
+            <p className="mt-2 text-[#767676]">Grade 7 through Grade 12</p>
             <p className="mt-1 text-[#C9A84C] text-2xl font-bold">$35/month</p>
             <p className="mt-2 text-[#555]">{secOpen} students waiting for a sponsor</p>
           </Reveal>
