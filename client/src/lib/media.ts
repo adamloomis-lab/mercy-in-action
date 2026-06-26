@@ -5,8 +5,8 @@ export const media = {
   logo: m("mia-logo-white.png"),
   logoColor: m("mia-logo.png"),
 
-  heroVideo: m("hero-video_65797abe.mp4"),
-  heroPoster: m("hero-poster_84573ed5.webp"),
+  heroVideo: m("hero-video-2026.mp4"),
+  heroPoster: m("hero-poster-2026.jpg"),
   heroAbout: m("hero-about-YPnoHb8KuoXbhtVLHirgCx.webp"),
   heroKenyaBush: m("hero-kenya-bush-iTY9nWrJCXFE2XAVGWtDfa.webp"),
   heroGive: m("hero-give-bEo6QeJES9ecR3Xqk3pmKP.webp"),

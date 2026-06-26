@@ -1,7 +1,9 @@
+import type { ReactNode } from "react";
+
 type Props = {
   image: string;
   headline: string;
-  subheadline?: string;
+  subheadline?: ReactNode;
   ctaText?: string;
   ctaHref?: string;
   ctaExternal?: boolean;

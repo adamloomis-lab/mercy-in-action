@@ -6,6 +6,7 @@ import { useSeo } from "../lib/seo";
 import Reveal from "../components/Reveal";
 import ImpactStats from "../components/ImpactStats";
 import Scripture from "../components/Scripture";
+import Brand from "../components/Brand";
 
 const serveCards = [
   {
@@ -63,18 +64,20 @@ export default function Home() {
         </video>
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/70" />
         <div className="container-x relative z-10 text-center text-white">
-          <h1 className="text-5xl md:text-7xl font-bold leading-tight">
-            Mercy in Action
-            <br />
-            <span className="text-[#C9A84C]">International</span>
+          <h1 className="hero-title text-4xl sm:text-5xl md:text-7xl font-bold leading-tight px-2">
+            <Brand>
+              Mercy in Action
+              <br />
+              <span className="text-[#C9A84C]">International</span>
+            </Brand>
           </h1>
           <p className="mt-5 text-lg md:text-2xl text-white/90">
             Serving the lost and forgotten since 2001.
           </p>
           <div className="mt-8 flex flex-wrap gap-4 justify-center">
-            <a href={give.general} target="_blank" rel="noopener noreferrer" className="btn-gold">
+            <Link href="/give" className="btn-gold">
               Give Today
-            </a>
+            </Link>
             <Link href="/about" className="btn-outline-white">
               Our Story
             </Link>
@@ -92,11 +95,11 @@ export default function Home() {
             <hr className="gold-line center" />
             <h2 className="text-3xl md:text-4xl font-bold">Our Mission</h2>
             <p className="mt-5 text-lg text-[#444] leading-relaxed">
-              Mercy in Action International is a 501(c)3 Christian humanitarian
+              <Brand>Mercy in Action International</Brand> is a 501(c)3 Christian humanitarian
               organization founded in 2001 by Bob and Ruby Hoke. We feed, educate, and
               house orphans in Nairobi's Mathare Valley slums, plant churches among the
               Maasai in Kenya's remote bush, and extend God's love to communities in
-              Serbia and Pakistan. Every day, over 900 children receive meals, 80+
+              Serbia and Pakistan. Every day, over 900 children receive meals, 95+
               orphans have a safe home, and pastors are trained and equipped to reach
               their communities with the Gospel.
             </p>
@@ -108,7 +111,7 @@ export default function Home() {
       <ImpactStats
         stats={[
           { number: 900, suffix: "+", label: "Children Fed Daily" },
-          { number: 80, suffix: "+", label: "Orphans Housed" },
+          { number: 95, suffix: "+", label: "Orphans Housed" },
           { number: 14, label: "Grade Levels" },
           { number: 2, suffix: "%", label: "Overhead Costs" },
         ]}
@@ -161,28 +164,6 @@ export default function Home() {
         ref="James 1:27 (NKJV)"
       />
 
-      {/* Emergency strip */}
-      <section className="bg-[#C0392B] text-white section-padding">
-        <div className="container-x max-w-3xl text-center">
-          <h2 className="text-3xl md:text-4xl font-bold">
-            Emergency: Flood Damage at MCDC
-          </h2>
-          <p className="mt-4 text-white/90 leading-relaxed">
-            Recent flooding has destroyed the boys' dormitory and campus wall,
-            displacing over 40 boys. We urgently need funds to rebuild and restore
-            safety for these children. Every dollar goes directly to reconstruction.
-          </p>
-          <a
-            href={give.floodRelief}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center mt-6 bg-white text-[#C0392B] font-semibold uppercase tracking-wider text-sm rounded-md px-8 py-3.5 hover:bg-white/90 transition-colors"
-          >
-            Donate to Flood Relief
-          </a>
-        </div>
-      </section>
-
       {/* Partner With Us */}
       <section className="bg-[#F7F5F2] section-padding">
         <div className="container-x max-w-3xl text-center">
@@ -191,7 +172,7 @@ export default function Home() {
             <h2 className="text-3xl md:text-4xl font-bold">Partner With Us</h2>
             <p className="mt-4 text-[#444] leading-relaxed">
               100% of our board members donate their time. Our overhead is just 2–3%.
-              When you give to Mercy in Action, your donation goes directly to the
+              When you give to <Brand>Mercy in Action</Brand>, your donation goes directly to the
               people who need it most. Sponsor a child, fund a ministry, or give a
               one-time gift.
             </p>

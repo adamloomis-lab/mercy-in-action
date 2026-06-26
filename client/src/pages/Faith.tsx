@@ -5,6 +5,7 @@ import { useSeo } from "../lib/seo";
 import PageHero from "../components/PageHero";
 import Reveal from "../components/Reveal";
 import Scripture from "../components/Scripture";
+import Brand from "../components/Brand";
 
 const verses = [
   {
@@ -51,7 +52,7 @@ export default function Faith() {
             <h2 className="text-3xl md:text-4xl font-bold">Statement of Faith</h2>
             <div className="mt-5 space-y-4 text-[#444] leading-relaxed">
               <p>
-                Mercy in Action International is a Christian organization. Our faith in
+                <Brand>Mercy in Action International</Brand> is a Christian organization. Our faith in
                 Jesus Christ is not merely a label — it is the driving force behind every
                 meal served, every child educated, every church planted, and every life
                 touched by our ministry.
@@ -147,7 +148,7 @@ export default function Faith() {
             <h2 className="text-3xl md:text-4xl font-bold">Join Us in This Mission</h2>
             <p className="mt-4 text-white/80 leading-relaxed">
               Whether through prayer, giving, or partnership — you can be part of what God
-              is doing through Mercy in Action International.
+              is doing through <Brand>Mercy in Action International</Brand>.
             </p>
             <div className="mt-7 flex flex-wrap gap-4 justify-center">
               <Link href="/gospel" className="btn-gold">

@@ -1,5 +1,6 @@
 import { useSeo } from "../lib/seo";
 import LegalPage from "../components/LegalPage";
+import Brand from "../components/Brand";
 
 export default function Privacy() {
   useSeo({
@@ -10,7 +11,7 @@ export default function Privacy() {
   return (
     <LegalPage title="Privacy Policy" updated="May 2026">
       <p>
-        Mercy in Action International ("MIA," "we," "us") respects your privacy. This
+        <Brand>Mercy in Action International</Brand> (<Brand>"MIA,"</Brand> "we," "us") respects your privacy. This
         policy explains what information we collect through our website and how we use it.
       </p>
       <h2>Information We Collect</h2>
@@ -21,7 +22,7 @@ export default function Privacy() {
       </p>
       <h2>Donations</h2>
       <p>
-        Donations are processed by Stripe, a third-party payment processor. MIA does not
+        Donations are processed by Stripe, a third-party payment processor. <Brand>MIA</Brand> does not
         collect or store your full payment card details. Please review Stripe's privacy
         policy for information on how your payment data is handled.
       </p>

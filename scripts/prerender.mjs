@@ -68,10 +68,18 @@ const browser = await puppeteer.launch({
 
 for (const route of ROUTES) {
   const page = await browser.newPage();
-  await page.goto(`http://localhost:${PORT}${route}`, {
-    waitUntil: "networkidle0",
+  // Block media so the hero video doesn't hold up "network idle".
+  await page.setRequestInterception(true);
+  page.on("request", (req) => {
+    const type = req.resourceType();
+    if (type === "media") req.abort();
+    else req.continue();
   });
-  await page.evaluate(() => new Promise((r) => setTimeout(r, 150)));
+  await page.goto(`http://localhost:${PORT}${route}`, {
+    waitUntil: "networkidle2",
+    timeout: 60000,
+  });
+  await page.evaluate(() => new Promise((r) => setTimeout(r, 250)));
   const html = "<!doctype html>\n" + (await page.content()).replace(/^<!DOCTYPE html>/i, "");
   const outDir = route === "/" ? dist : join(dist, route);
   if (!existsSync(outDir)) await mkdir(outDir, { recursive: true });

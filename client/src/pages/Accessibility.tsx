@@ -1,5 +1,7 @@
 import { useSeo } from "../lib/seo";
 import LegalPage from "../components/LegalPage";
+import Brand from "../components/Brand";
+import { phones } from "../lib/config";
 
 export default function Accessibility() {
   useSeo({
@@ -8,29 +10,48 @@ export default function Accessibility() {
     path: "/accessibility",
   });
   return (
-    <LegalPage title="Accessibility Statement" updated="May 2026">
+    <LegalPage title="Accessibility Statement" updated="June 2026">
+      <h2>Our commitment</h2>
       <p>
-        Mercy in Action International is committed to ensuring that our website is
-        accessible to people of all abilities. We strive to meet the Web Content
-        Accessibility Guidelines (WCAG) 2.1 Level AA standards.
+        <Brand>Mercy in Action International</Brand> is committed to ensuring our website is
+        accessible to people of all abilities. This site is built to WCAG 2.1 Level AA, the
+        standard referenced by the ADA for web accessibility. We review and update our
+        accessibility practices on an ongoing basis.
       </p>
-      <h2>Our Efforts</h2>
+
+      <h2>What we have done</h2>
       <p>
-        We work to provide meaningful text alternatives for images, sufficient color
-        contrast, keyboard-navigable controls, and a structure that works well with screen
-        readers and assistive technologies.
+        We have taken the following steps to improve the experience for users of all abilities:
       </p>
-      <h2>Ongoing Improvement</h2>
+      <ul>
+        <li>
+          Skip links are provided so keyboard and screen reader users can bypass navigation
+          and get straight to the main content without tabbing through every menu item.
+        </li>
+        <li>
+          A visible outline appears on every interactive element when navigated by keyboard,
+          so it is always clear which element has focus.
+        </li>
+        <li>
+          Text colors are chosen to meet the 4.5:1 minimum contrast ratio for readability
+          by people with low vision.
+        </li>
+        <li>
+          All form fields, buttons, and interactive elements have descriptive labels so screen
+          readers can convey their purpose accurately.
+        </li>
+        <li>
+          Animations automatically reduce for users who have the Reduce Motion preference
+          enabled on their device.
+        </li>
+      </ul>
+
+      <h2>Report an issue</h2>
       <p>
-        Accessibility is an ongoing effort. We regularly review our site and make
-        improvements as needed to provide the best possible experience for all visitors.
-      </p>
-      <h2>Feedback</h2>
-      <p>
-        If you encounter any difficulty using our website, or have suggestions for how we
-        can improve, please let us know through our{" "}
-        <a href="/contact">contact page</a> or by calling (330) 957-1795. We welcome your
-        feedback and will do our best to address concerns promptly.
+        If you encounter any accessibility barrier on our site, please contact us and we will
+        address it promptly. You can reach us by calling{" "}
+        <a href={`tel:${phones.lori.tel}`}>{phones.lori.label}</a> or through our{" "}
+        <a href="/contact">contact page</a>.
       </p>
     </LegalPage>
   );

@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { media } from "../lib/media";
 import { give, phones } from "../lib/config";
+import Brand from "./Brand";
 
 const quickLinks = [
   { label: "Home", path: "/" },
@@ -62,11 +63,6 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <a href={give.floodRelief} target="_blank" rel="noopener noreferrer" className="hover:text-[#C9A84C] transition-colors">
-                  Emergency Flood Relief
-                </a>
-              </li>
-              <li>
                 <a href={give.maasaiBush} target="_blank" rel="noopener noreferrer" className="hover:text-[#C9A84C] transition-colors">
                   Maasai Bush Ministry
                 </a>
@@ -109,7 +105,7 @@ export default function Footer() {
 
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col sm:flex-row items-center justify-between gap-3 py-6 text-xs uppercase tracking-[0.16em] text-white/50">
-          <span>© {year} Mercy in Action International. All Rights Reserved.</span>
+          <span>© {year} <Brand>Mercy in Action International</Brand>. All Rights Reserved.</span>
           <div className="flex items-center gap-4">
             <Link href="/privacy" className="hover:text-[#C9A84C]">Privacy</Link>
             <Link href="/terms" className="hover:text-[#C9A84C]">Terms</Link>

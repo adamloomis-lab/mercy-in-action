@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import type { ReactNode } from "react";
 import { HandHeart, Users, Receipt } from "lucide-react";
 import { media } from "../lib/media";
 import { give } from "../lib/config";
@@ -6,8 +7,9 @@ import { useSeo } from "../lib/seo";
 import PageHero from "../components/PageHero";
 import Reveal from "../components/Reveal";
 import DonationCard from "../components/DonationCard";
+import Brand from "../components/Brand";
 
-const why = [
+const why: { Icon: typeof HandHeart; title: string; text: ReactNode }[] = [
   {
     Icon: HandHeart,
     title: "Direct Impact",
@@ -21,7 +23,12 @@ const why = [
   {
     Icon: Receipt,
     title: "Tax Deductible",
-    text: "MIA is a registered 501(c)3 nonprofit. All donations are tax-deductible to the fullest extent of the law.",
+    text: (
+      <>
+        <Brand>MIA</Brand> is a registered 501(c)3 nonprofit. All donations are tax-deductible
+        to the fullest extent of the law.
+      </>
+    ),
   },
 ];
 
@@ -37,7 +44,7 @@ const sponsorTiers = [
     title: "High School Sponsorship",
     price: "$35/month",
     image: media.universityScholarship,
-    text: "Covers boarding school fees, meals, uniforms, and supplies for one MCDC graduate attending high school.",
+    text: "Covers school fees, meals, uniforms and supplies for one junior high or high school student at MCDC.",
     link: give.sponsorHighSchool,
   },
   {
@@ -53,7 +60,7 @@ const ministries = [
   {
     title: "MCDC Feeding Program",
     image: media.children3,
-    text: "Feed over 900 children daily in Mathare Valley. For many, this is their only reliable meal.",
+    text: "Feed two hot meals to over 900 children daily in Mathare Valley. For many, these are their only reliable meals.",
     link: give.mcdcFeeding,
   },
   {
@@ -61,13 +68,6 @@ const ministries = [
     image: media.dormitory2,
     text: "Support the dormitories that house orphans who have no other home.",
     link: give.mcdcDorm,
-  },
-  {
-    title: "Flood Relief — Urgent",
-    image: media.slums3,
-    text: "Emergency funds to rebuild the boys' dormitory and campus wall destroyed by recent flooding.",
-    link: give.floodRelief,
-    label: "Give Now — Urgent",
   },
   {
     title: "Maasai Bush Ministry",
@@ -120,10 +120,10 @@ export default function Give() {
         <div className="container-x">
           <Reveal className="text-center max-w-2xl mx-auto mb-12">
             <hr className="gold-line center" />
-            <h2 className="text-3xl md:text-4xl font-bold">Why Give to MIA?</h2>
+            <h2 className="text-3xl md:text-4xl font-bold">Why Give to <Brand>MIA</Brand>?</h2>
             <p className="mt-4 text-[#555] leading-relaxed">
               Your generosity does more than meet needs—it changes lives for eternity.
-              Through Mercy in Action, people of all ages are fed, educated, and
+              Through <Brand>Mercy in Action</Brand>, people of all ages are fed, educated, and
               introduced to the love of Christ in places where hope is often hard to find.
             </p>
           </Reveal>
@@ -150,9 +150,9 @@ export default function Give() {
             <hr className="gold-line center" />
             <h2 className="text-3xl md:text-4xl font-bold">General Donation</h2>
             <p className="mt-4 text-white/80 leading-relaxed">
-              A general donation allows MIA to direct funds where they are needed most —
-              whether that's feeding children, rebuilding after a flood, supporting a
-              pastor, or covering operational costs.
+              A general donation allows <Brand>MIA</Brand> to direct funds where they are needed most —
+              whether that's feeding children, supporting a pastor, training local leaders,
+              or covering operational costs.
             </p>
             <div className="mt-7">
               <a href={give.general} target="_blank" rel="noopener noreferrer" className="btn-gold">
@@ -232,10 +232,10 @@ export default function Give() {
             <div>
               <h3 className="text-lg font-bold">Give by Check</h3>
               <p className="mt-1 text-[#444] leading-relaxed">
-                Make checks payable to "Mercy in Action International" and mail to:
+                Make checks payable to "<Brand>Mercy in Action International</Brand>" and mail to:
               </p>
               <div className="mt-3 bg-white border border-[#E5E2DD] rounded-lg p-5 text-[#444]">
-                Mercy in Action International
+                <Brand>Mercy in Action International</Brand>
                 <br />
                 573 Goodale Rd.
                 <br />
@@ -257,7 +257,7 @@ export default function Give() {
                 Consider donating an "unneeded" life insurance policy to help make fullness
                 of life possible for communities in need. Perhaps you own a policy
                 originally purchased to protect your child who is now a financially
-                independent adult. Simply make Mercy In Action, International both owner and
+                independent adult. Simply make <Brand>Mercy in Action International</Brand> both owner and
                 beneficiary of your paid-up policy to receive a charitable deduction and
                 make a significant gift.
               </p>
@@ -266,8 +266,8 @@ export default function Give() {
               <h3 className="text-lg font-bold">Donate With Your Bank's Bill Paying Service</h3>
               <p className="mt-1 text-[#444] leading-relaxed">
                 Automatic debits can be sent from your checking account. Set up a recurring
-                or one-time payment through your bank's online bill pay directed to Mercy in
-                Action International.
+                or one-time payment through your bank's online bill pay directed to <Brand>Mercy in
+                Action International</Brand>.
               </p>
             </div>
             <div>

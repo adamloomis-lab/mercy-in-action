@@ -8,7 +8,6 @@ export const give = {
   maasaiGirls: "https://donate.stripe.com/3cs4gkaIw2So5r27sT",
   serbia: "https://donate.stripe.com/14k5ko17WcsY6v67sW",
   pakistan: "https://donate.stripe.com/28o7swaIweB6aLm5kP",
-  floodRelief: "https://donate.stripe.com/dR67sw8AoakQbPq9B6",
   sponsorElementary: "https://buy.stripe.com/8wM6oscQE78EbPq5kI",
   sponsorHighSchool: "https://buy.stripe.com/4gw7swdUI78E9Hi00p",
   sponsorFullDorm: "https://buy.stripe.com/4gM3cv3hyfGy2RDauAgIo0y",
