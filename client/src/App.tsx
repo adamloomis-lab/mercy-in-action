@@ -1,5 +1,6 @@
 import { Route, Switch } from "wouter";
 import Layout from "./components/Layout";
+import CookieBanner from "./components/CookieBanner";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import KenyaMCDC from "./pages/KenyaMCDC";
@@ -35,5 +36,6 @@ export default function App() {
         <Route component={NotFound} />
       </Switch>
     </Layout>
+    <CookieBanner />
   );
 }
