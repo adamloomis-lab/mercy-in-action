@@ -170,6 +170,29 @@ h1, h2, h3, h4, h5, h6 {
 }
 .animate-bounce-down { animation: bounce-down 2s ease-in-out infinite; }
 
+/* ---- Fluid form + elevated CTA animations ---- */
+@keyframes rise {
+  0% { opacity: 0; transform: translateY(22px); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes pop {
+  0% { opacity: 0; transform: scale(0.6); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes draw-check {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes sheen {
+  0% { transform: translateX(-130%) skewX(-18deg); }
+  60%, 100% { transform: translateX(260%) skewX(-18deg); }
+}
+/* Soft pulsing gold glow on the primary donate action. */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 10px 30px -6px rgba(201, 168, 76, 0.55), 0 0 0 0 rgba(201, 168, 76, 0); }
+  50% { box-shadow: 0 14px 38px -4px rgba(201, 168, 76, 0.72), 0 0 22px 2px rgba(201, 168, 76, 0.4); }
+}
+.animate-glow-pulse { animation: glow-pulse 2.6s ease-in-out infinite; }
+
 /* WCAG 2.3.3 prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

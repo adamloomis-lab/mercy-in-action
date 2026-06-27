@@ -18,6 +18,7 @@ import NotFound from "./pages/NotFound";
 
 export default function App() {
   return (
+    <>
     <Layout>
       <Switch>
         <Route path="/" component={Home} />
@@ -37,5 +38,6 @@ export default function App() {
       </Switch>
     </Layout>
     <CookieBanner />
+    </>
   );
 }

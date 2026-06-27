@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
+import { Heart, X, ArrowRight, MessageCircle, Phone, Mail } from "lucide-react";
 import { media } from "../lib/media";
-import { give, primaryNav, secondaryNav } from "../lib/config";
+import { give, phones, primaryNav, secondaryNav } from "../lib/config";
 
 const ALL_NAV = [...primaryNav, ...secondaryNav];
 
@@ -18,6 +19,21 @@ export default function Header() {
   }, []);
 
   useEffect(() => setOpen(false), [location]);
+
+  // Scroll lock + Esc to close while the mobile menu is open.
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   const isActive = (p: string) => location === p;
 
@@ -88,33 +104,125 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Mobile full-screen overlay */}
-      {open && (
+      {/* Mobile slide-in menu */}
+      <div
+        className={`lg:hidden fixed inset-0 z-[60] transition-opacity duration-300 ${
+          open ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site menu"
+      >
+        {/* Blurred brand-dark backdrop */}
+        <button
+          aria-label="Close menu"
+          tabIndex={open ? 0 : -1}
+          onClick={() => setOpen(false)}
+          className="absolute inset-0 w-full h-full"
+          style={{
+            backgroundColor: "rgba(26,26,26,0.6)",
+            backdropFilter: "blur(6px)",
+            WebkitBackdropFilter: "blur(6px)",
+          }}
+        />
+
+        {/* Right slide-in panel */}
         <div
-          className="lg:hidden fixed inset-0 z-40 flex flex-col items-center justify-center gap-6 pt-20"
-          style={{ backgroundColor: "rgba(26,26,26,0.97)" }}
+          className={`absolute top-0 right-0 h-full w-[86%] max-w-sm flex flex-col bg-[#1a1a1a] shadow-[0_0_60px_rgba(0,0,0,0.6)] transition-transform duration-300 ease-out ${
+            open ? "translate-x-0" : "translate-x-full"
+          }`}
         >
-          {ALL_NAV.map((n) => (
-            <Link
-              key={n.path}
-              href={n.path}
-              className={`text-lg uppercase tracking-[0.2em] ${
-                isActive(n.path) ? "text-[#C9A84C]" : "text-white hover:text-[#C9A84C]"
-              }`}
+          {/* Header: logo + close */}
+          <div className="flex items-center justify-between px-6 pt-6 pb-5 border-b border-[#C9A84C]/25">
+            <img src={media.logo} alt="Mercy in Action International" className="h-12 w-auto" />
+            <button
+              onClick={() => setOpen(false)}
+              aria-label="Close menu"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C9A84C]/40 text-[#C9A84C] transition-colors hover:bg-[#C9A84C] hover:text-[#1a1a1a]"
             >
-              {n.label}
+              <X size={20} />
+            </button>
+          </div>
+
+          {/* Trust badge with pulsing dot */}
+          <div className="px-6 pt-5">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#C9A84C]/12 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#d8bd6e]">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-[#C9A84C] opacity-60 animate-gentle-pulse" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#C9A84C]" />
+              </span>
+              Sharing Christ's mercy worldwide
+            </span>
+          </div>
+
+          {/* Nav links */}
+          <nav className="flex-1 overflow-y-auto px-6 py-6">
+            <ul className="space-y-1">
+              {ALL_NAV.map((n, i) => (
+                <li
+                  key={n.path}
+                  style={{
+                    animation: open
+                      ? `rise 0.45s cubic-bezier(0.16,1,0.3,1) ${i * 45}ms both`
+                      : undefined,
+                  }}
+                >
+                  <Link
+                    href={n.path}
+                    className={`group flex items-center justify-between py-3 text-xl font-bold uppercase tracking-[0.06em] border-b border-white/8 transition-colors ${
+                      isActive(n.path) ? "text-[#C9A84C]" : "text-white hover:text-[#C9A84C]"
+                    }`}
+                  >
+                    {n.label}
+                    <ArrowRight
+                      size={18}
+                      className="text-[#C9A84C] opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0"
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            {/* Primary + secondary actions */}
+            <div className="mt-7 space-y-3">
+              <a
+                href={give.general}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative flex items-center justify-center gap-2 overflow-hidden rounded-lg bg-[#C9A84C] px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.1em] text-[#1a1a1a]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-white/35 blur-md group-hover:[animation:sheen_0.9s_ease]"
+                />
+                <Heart size={17} /> Donate
+              </a>
+              <Link
+                href="/contact"
+                className="flex items-center justify-center gap-2 rounded-lg border border-[#C9A84C]/60 px-6 py-3 text-sm font-semibold uppercase tracking-[0.1em] text-[#C9A84C] transition-colors hover:bg-[#C9A84C]/10"
+              >
+                <MessageCircle size={17} /> Contact
+              </Link>
+            </div>
+          </nav>
+
+          {/* Footer contact */}
+          <div className="px-6 py-5 border-t border-[#C9A84C]/25 space-y-2.5 text-sm">
+            <a
+              href={`tel:${phones.lori.tel}`}
+              className="flex items-center gap-3 text-white/80 transition-colors hover:text-[#C9A84C]"
+            >
+              <Phone size={16} className="text-[#C9A84C]" /> {phones.lori.label}
+            </a>
+            <Link
+              href="/contact"
+              className="flex items-center gap-3 text-white/80 transition-colors hover:text-[#C9A84C]"
+            >
+              <Mail size={16} className="text-[#C9A84C]" /> Send us a message
             </Link>
-          ))}
-          <a
-            href={give.general}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-base uppercase tracking-[0.2em] px-6 py-2 mt-2 border border-[#C9A84C] text-[#C9A84C]"
-          >
-            Donate
-          </a>
+          </div>
         </div>
-      )}
+      </div>
 
       {/* Spacer so page content isn't hidden under the fixed header (logo h-14 + nav row + padding ≈ 130px desktop, 90px mobile) */}
       <div aria-hidden className="h-[90px] lg:h-[160px]" />
