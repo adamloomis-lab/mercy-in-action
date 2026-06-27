@@ -9,6 +9,10 @@ const ALL_NAV = [...primaryNav, ...secondaryNav];
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  // Drives the staggered link reveal. Toggled on via a double rAF after the
+  // panel opens so the transition reliably re-fires every time (fixes the
+  // "reopen shows a blank panel" latch from the old CSS-animation approach).
+  const [revealed, setRevealed] = useState(false);
   const [location] = useLocation();
 
   useEffect(() => {
@@ -19,6 +23,23 @@ export default function Header() {
   }, []);
 
   useEffect(() => setOpen(false), [location]);
+
+  // Re-arm the staggered reveal on every open (double rAF so the browser
+  // commits the hidden state before transitioning to visible).
+  useEffect(() => {
+    if (!open) {
+      setRevealed(false);
+      return;
+    }
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => setRevealed(true));
+    });
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
+  }, [open]);
 
   // Scroll lock + Esc to close while the mobile menu is open.
   useEffect(() => {
@@ -161,11 +182,10 @@ export default function Header() {
               {ALL_NAV.map((n, i) => (
                 <li
                   key={n.path}
-                  style={{
-                    animation: open
-                      ? `rise 0.45s cubic-bezier(0.16,1,0.3,1) ${i * 45}ms both`
-                      : undefined,
-                  }}
+                  className={`transition-[transform,opacity] duration-[450ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+                    revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-[22px]"
+                  }`}
+                  style={{ transitionDelay: revealed ? `${i * 45}ms` : "0ms" }}
                 >
                   <Link
                     href={n.path}
