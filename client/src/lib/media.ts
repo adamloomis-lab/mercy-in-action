@@ -7,6 +7,14 @@ export const media = {
 
   heroVideo: m("hero-video-2026.mp4"),
   heroPoster: m("hero-poster-2026.jpg"),
+  serbiaVideo: m("serbia-video.mp4"),
+  serbiaPoster: m("serbia-poster.jpg"),
+
+  newsletterPdf: m("mia-newsletter-summer-2026.pdf"),
+  newsletterPg1: m("mia-newsletter-summer-2026-pg1.jpg"),
+  newsletterPg2: m("mia-newsletter-summer-2026-pg2.jpg"),
+  newsletterPg3: m("mia-newsletter-summer-2026-pg3.jpg"),
+  newsletterPg4: m("mia-newsletter-summer-2026-pg4.jpg"),
   heroAbout: m("hero-about-YPnoHb8KuoXbhtVLHirgCx.webp"),
   heroKenyaBush: m("hero-kenya-bush-iTY9nWrJCXFE2XAVGWtDfa.webp"),
   heroGive: m("hero-give-bEo6QeJES9ecR3Xqk3pmKP.webp"),

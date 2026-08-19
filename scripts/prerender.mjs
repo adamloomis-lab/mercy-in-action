@@ -9,7 +9,6 @@ import puppeteer from "puppeteer";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const dist = join(__dirname, "..", "dist");
-const PORT = 4178;
 
 const ROUTES = [
   "/",
@@ -59,7 +58,10 @@ const server = createServer(async (req, res) => {
     res.end(indexHtml);
   }
 });
-await new Promise((r) => server.listen(PORT, r));
+// Bind to an OS-assigned free port so a stuck server from a prior crashed run
+// can't block the build (EADDRINUSE).
+await new Promise((r) => server.listen(0, "127.0.0.1", r));
+const PORT = server.address().port;
 
 const browser = await puppeteer.launch({
   headless: "new",

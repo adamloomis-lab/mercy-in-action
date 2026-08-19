@@ -146,6 +146,61 @@ export default function About() {
         </div>
       </section>
 
+      {/* Newsletter */}
+      <section className="bg-[#F7F5F2] section-padding">
+        <div className="container-x">
+          <Reveal className="text-center max-w-2xl mx-auto mb-10">
+            <hr className="gold-line center" />
+            <h2 className="text-3xl md:text-4xl font-bold">Our Latest Newsletter</h2>
+            <p className="mt-4 text-[#444] leading-relaxed">
+              Read stories from the field, updates on the children at MCDC, and how
+              God is moving through <Brand>Mercy in Action International</Brand> this
+              season. Click any page to open the full newsletter as a PDF.
+            </p>
+          </Reveal>
+
+          <div className="grid gap-6 grid-cols-2 lg:grid-cols-4 max-w-5xl mx-auto">
+            {[
+              { src: media.newsletterPg1, label: "Page 1" },
+              { src: media.newsletterPg2, label: "Page 2" },
+              { src: media.newsletterPg3, label: "Page 3" },
+              { src: media.newsletterPg4, label: "Page 4" },
+            ].map((p, i) => (
+              <Reveal key={p.label} delay={i * 70}>
+                <a
+                  href={media.newsletterPdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open the newsletter PDF (${p.label})`}
+                  className="group block overflow-hidden rounded-lg border border-[#E5E2DD] bg-white shadow-sm transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9A84C]"
+                >
+                  <img
+                    src={p.src}
+                    alt={`Mercy in Action International newsletter, Summer 2026, ${p.label}`}
+                    loading="lazy"
+                    className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                  <div className="py-2 text-center text-xs uppercase tracking-[0.14em] text-[#767676]">
+                    {p.label}
+                  </div>
+                </a>
+              </Reveal>
+            ))}
+          </div>
+
+          <div className="mt-10 flex justify-center">
+            <a
+              href={media.newsletterPdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-gold"
+            >
+              Download the Full Newsletter (PDF)
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* Join the Mission */}
       <section className="bg-[#1A1A1A] text-white section-padding">
         <div className="container-x max-w-3xl text-center">

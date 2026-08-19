@@ -62,9 +62,20 @@ export default function GlobalOutreach() {
           </Reveal>
           <Reveal className="lg:col-span-5" delay={120}>
             <figure>
-              <img src={media.serbiaCrowd} alt="A growing congregation in Serbia" className="rounded-lg w-full object-cover" />
+              <video
+                className="rounded-lg w-full aspect-video object-cover bg-black"
+                src={media.serbiaVideo}
+                poster={media.serbiaPoster}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                controls
+                aria-label="Ministry in Serbia"
+              />
               <figcaption className="mt-2 text-sm text-[#767676]">
-                A growing congregation in Serbia
+                Ministry in Serbia — a growing congregation
               </figcaption>
             </figure>
           </Reveal>

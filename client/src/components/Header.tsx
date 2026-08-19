@@ -68,7 +68,7 @@ export default function Header() {
           WebkitBackdropFilter: "blur(8px)",
         }}
       >
-        <div className="container-x flex flex-col items-center py-3 md:py-4 relative">
+        <div className="container-x flex flex-col items-center py-3 md:py-4">
           {/* Centered logo */}
           <Link href="/" aria-label="Mercy in Action International home">
             <img
@@ -78,51 +78,84 @@ export default function Header() {
             />
           </Link>
 
-          {/* Centered nav row */}
-          <nav className="hidden lg:flex items-center justify-center flex-wrap gap-x-6 gap-y-1 mt-3">
-            {ALL_NAV.map((n) => (
+          {/* Primary nav row (centered) */}
+          <nav
+            aria-label="Primary"
+            className="hidden lg:flex items-center justify-center flex-wrap gap-x-7 mt-3"
+          >
+            {primaryNav.map((n) => (
               <Link
                 key={n.path}
                 href={n.path}
-                className={`text-[12px] tracking-[0.18em] uppercase transition-colors duration-200 ${
-                  isActive(n.path) ? "text-[#C9A84C]" : "text-white/85 hover:text-[#C9A84C]"
+                className={`text-[13px] tracking-[0.18em] uppercase transition-colors duration-200 whitespace-nowrap ${
+                  isActive(n.path)
+                    ? "text-[#C9A84C]"
+                    : "text-white/90 hover:text-[#C9A84C]"
                 }`}
               >
                 {n.label}
               </Link>
             ))}
-            <a
-              href={give.general}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[12px] tracking-[0.18em] uppercase px-4 py-1.5 ml-2 transition-colors duration-200 hover:bg-[#C9A84C] hover:text-[#1a1a1a]"
-              style={{ color: "#C9A84C", border: "1px solid #C9A84C" }}
-            >
-              Donate
-            </a>
           </nav>
 
-          {/* Mobile hamburger */}
-          <button
-            className="lg:hidden absolute top-1/2 right-4 -translate-y-1/2 flex flex-col gap-1.5 p-2"
-            onClick={() => setOpen((o) => !o)}
-            aria-label="Toggle menu"
-            aria-expanded={open}
+          {/* Secondary nav row (Faith / Gospel), smaller + lighter */}
+          <nav
+            aria-label="Secondary"
+            className="hidden lg:flex items-center justify-center gap-x-5 mt-1.5"
           >
-            <span
-              className="block w-6 h-0.5 bg-[#C9A84C] transition-transform duration-300"
-              style={{ transform: open ? "rotate(45deg) translate(4px,4px)" : "none" }}
-            />
-            <span
-              className="block w-6 h-0.5 bg-[#C9A84C] transition-opacity duration-300"
-              style={{ opacity: open ? 0 : 1 }}
-            />
-            <span
-              className="block w-6 h-0.5 bg-[#C9A84C] transition-transform duration-300"
-              style={{ transform: open ? "rotate(-45deg) translate(4px,-4px)" : "none" }}
-            />
-          </button>
+            {secondaryNav.map((n) => (
+              <Link
+                key={n.path}
+                href={n.path}
+                className={`text-[11px] tracking-[0.2em] uppercase transition-colors duration-200 ${
+                  isActive(n.path)
+                    ? "text-[#C9A84C]"
+                    : "text-white/55 hover:text-[#C9A84C]"
+                }`}
+              >
+                {n.label}
+              </Link>
+            ))}
+          </nav>
         </div>
+
+        {/* Donate pill — anchored to the true right edge of the header,
+            outside container-x so it doesn't compress the centered logo/nav.
+            Solid gold + dark text unambiguously reads as a CTA. */}
+        <a
+          href={give.general}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hidden lg:inline-flex items-center gap-2 absolute right-6 top-1/2 -translate-y-1/2
+                     text-[12px] tracking-[0.18em] uppercase font-semibold
+                     text-[#1a1a1a] bg-[#C9A84C] rounded-full
+                     px-5 py-2.5 transition-colors duration-200
+                     hover:bg-[#b8963e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A84C]"
+        >
+          <Heart size={14} strokeWidth={2.25} fill="#1a1a1a" />
+          Donate
+        </a>
+
+        {/* Mobile hamburger */}
+        <button
+          className="lg:hidden absolute top-1/2 right-4 -translate-y-1/2 flex flex-col gap-1.5 p-2"
+          onClick={() => setOpen((o) => !o)}
+          aria-label="Toggle menu"
+          aria-expanded={open}
+        >
+          <span
+            className="block w-6 h-0.5 bg-[#C9A84C] transition-transform duration-300"
+            style={{ transform: open ? "rotate(45deg) translate(4px,4px)" : "none" }}
+          />
+          <span
+            className="block w-6 h-0.5 bg-[#C9A84C] transition-opacity duration-300"
+            style={{ opacity: open ? 0 : 1 }}
+          />
+          <span
+            className="block w-6 h-0.5 bg-[#C9A84C] transition-transform duration-300"
+            style={{ transform: open ? "rotate(-45deg) translate(4px,-4px)" : "none" }}
+          />
+        </button>
       </header>
 
       {/* Mobile slide-in menu */}
