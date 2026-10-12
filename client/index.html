@@ -48,13 +48,20 @@
     }
     </script>
 
-    <!-- Microsoft Clarity -->
-    <script type="text/javascript">
-      (function(c,l,a,r,i,t,y){
-          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "y1so6ypjg8");
+    <!-- Trackers wait for consent. Nothing below runs until the visitor clicks
+         Accept on the cookie banner (stored as localStorage "cookie-consent"). Loading
+         them on page open, before consent, is what California wiretap (CIPA)
+         suits target. The banner calls window.loadTrackers() on Accept. -->
+    <script>
+      (function () {
+        function load() {
+          if (window.__trackersLoaded) return;
+          window.__trackersLoaded = true;
+          (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","y1so6ypjg8");
+        }
+        window.loadTrackers = load;
+        try { if (localStorage.getItem("cookie-consent") === "accepted") load(); } catch (e) {}
+      })();
     </script>
   </head>
   <body>

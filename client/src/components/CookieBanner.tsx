@@ -18,6 +18,8 @@ export default function CookieBanner() {
 
   const respond = (choice: "accepted" | "declined") => {
     localStorage.setItem(STORAGE_KEY, choice);
+    // Trackers in index.html wait for consent; start them now.
+    if (choice === "accepted") (window as unknown as { loadTrackers?: () => void }).loadTrackers?.();
     setVisible(false);
   };
 
