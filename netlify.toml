@@ -2,6 +2,13 @@
   command = "npm run build"
   publish = "dist"
 
+# Sponsoring a child: the books email the office and hold the child.
+[[redirects]]
+  from = "/api/sponsor"
+  to = "https://books.mercyinactionintl.org/.netlify/functions/sponsor-child"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "/index.html"

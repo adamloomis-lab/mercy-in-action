@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { Heart, Search, CalendarHeart, Sparkles } from "lucide-react";
 import { media } from "../lib/media";
@@ -5,6 +6,8 @@ import { give } from "../lib/config";
 import { useSeo } from "../lib/seo";
 import PageHero from "../components/PageHero";
 import Reveal from "../components/Reveal";
+import SponsorDialog from "../components/SponsorDialog";
+import { fetchTaken } from "../lib/sponsor";
 
 type Child = {
   name: string;
@@ -16,7 +19,7 @@ type Child = {
   sponsored?: boolean;
 };
 
-const elementary: Child[] = [
+const elementaryAll: Child[] = [
   {
     name: "Abigael",
     id: "#1788",
@@ -26,11 +29,11 @@ const elementary: Child[] = [
     tier: "elementary",
   },
   {
-    name: "Fine",
-    id: "#1809",
-    grade: "Grade 4",
-    photo: media.childFine,
-    bio: "Fine comes from a difficult home situation, and without help, staying in school and receiving regular meals is not guaranteed. Could you help provide the stability he needs?",
+    name: "Pharell",
+    id: "#982",
+    grade: "",
+    photo: media.childPharell,
+    bio: "Pharell is waiting for a sponsor. Your monthly gift would help provide daily meals, school supplies and a safe place to learn. Will you stand with him?",
     tier: "elementary",
   },
   {
@@ -42,16 +45,16 @@ const elementary: Child[] = [
     tier: "elementary",
   },
   {
-    name: "Kylan",
-    id: "#1785",
-    grade: "Preschool",
-    photo: media.childKylan,
-    bio: "Kylan deserves a chance to learn and grow, but life in the slums makes even the simplest opportunities out of reach. Would you help open that door for him?",
+    name: "Wesley",
+    id: "#1749",
+    grade: "Grade 3",
+    photo: media.childWesley,
+    bio: "Wesley is in Grade 3 and waiting for a sponsor. Your monthly gift would help provide daily meals, school supplies and a safe place to learn. Will you help Wesley keep going?",
     tier: "elementary",
   },
 ];
 
-const secondary: Child[] = [
+const secondaryAll: Child[] = [
   {
     name: "Jackline",
     id: "#1427",
@@ -104,9 +107,8 @@ const steps = [
   },
 ];
 
-function ChildCard({ child }: { child: Child }) {
+function ChildCard({ child, onSponsor }: { child: Child; onSponsor: (c: Child) => void }) {
   const price = child.tier === "elementary" ? "$25" : "$35";
-  const link = child.tier === "elementary" ? give.sponsorElementary : give.sponsorHighSchool;
   return (
     <div
       className={`bg-white rounded-lg overflow-hidden flex flex-col border border-[#E5E2DD] ${
@@ -126,10 +128,10 @@ function ChildCard({ child }: { child: Child }) {
       </div>
       <div className="p-5 flex flex-col flex-1">
         <p className="text-sm text-[#767676]">
-          {child.id} · {child.grade}
+          {[child.id, child.grade].filter(Boolean).join(" · ")}
         </p>
         <p className="mt-2 text-sm text-[#555] leading-relaxed flex-1">{child.bio}</p>
-        <div className="mt-4 flex items-center justify-between">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <span className="text-[#1a1a1a] font-bold">
             {price}
             <span className="text-[#767676] text-sm font-normal">/month</span>
@@ -137,9 +139,9 @@ function ChildCard({ child }: { child: Child }) {
           {child.sponsored ? (
             <span className="italic text-[#C9A84C]">Thank you!</span>
           ) : (
-            <a href={link} target="_blank" rel="noopener noreferrer" className="btn-gold !px-4 !py-2">
-              <Heart size={16} /> Sponsor
-            </a>
+            <button type="button" onClick={() => onSponsor(child)} className="btn-gold !px-4 !py-2" aria-label={`Sponsor ${child.name}`}>
+              <Heart size={16} className="shrink-0" /> Sponsor
+            </button>
           )}
         </div>
       </div>
@@ -156,6 +158,15 @@ export default function SponsorChild() {
     image: media.heroGive,
   });
 
+  // The office's books know who already has a sponsor, or is being sponsored
+  // right now by someone else. If they can't be reached, the list shows as written.
+  const [taken, setTaken] = useState<string[]>([]);
+  const [choosing, setChoosing] = useState<Child | null>(null);
+  const refresh = () => void fetchTaken([...elementaryAll, ...secondaryAll].map((c) => c.id)).then((t) => t && setTaken(t));
+  useEffect(refresh, []);
+  const mark = (c: Child) => (taken.includes(c.id) ? { ...c, sponsored: true } : c);
+  const elementary = elementaryAll.map(mark);
+  const secondary = secondaryAll.map(mark);
   const elemOpen = elementary.filter((c) => !c.sponsored).length;
   const secOpen = secondary.filter((c) => !c.sponsored).length;
 
@@ -209,7 +220,7 @@ export default function SponsorChild() {
           </Reveal>
           <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
             {elementary.map((c) => (
-              <ChildCard key={c.id} child={c} />
+              <ChildCard key={c.id} child={c} onSponsor={setChoosing} />
             ))}
           </div>
         </div>
@@ -227,7 +238,7 @@ export default function SponsorChild() {
           </Reveal>
           <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
             {secondary.map((c) => (
-              <ChildCard key={c.id} child={c} />
+              <ChildCard key={c.id} child={c} onSponsor={setChoosing} />
             ))}
           </div>
         </div>
@@ -276,6 +287,16 @@ export default function SponsorChild() {
           </Reveal>
         </div>
       </section>
+
+      {choosing && (
+        <SponsorDialog
+          child={choosing}
+          price={choosing.tier === "elementary" ? "$25" : "$35"}
+          link={choosing.tier === "elementary" ? give.sponsorElementary : give.sponsorHighSchool}
+          onClose={() => setChoosing(null)}
+          onTaken={refresh}
+        />
+      )}
     </>
   );
 }

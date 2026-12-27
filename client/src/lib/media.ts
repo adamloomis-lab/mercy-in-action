@@ -64,9 +64,9 @@ export const media = {
   serbia: m("Serbia_5caf7c5e.webp"),
 
   childAbigael: m("child-abigael-1788_a7dc2ed0.png"),
-  childFine: m("child-fine-1809_484fdd05.png"),
+  childPharell: m("child-pharell-982.jpg"),
   childKeirot: m("child-keirot-1787_32a97b1d.png"),
-  childKylan: m("child-kylan-1785_26e403b9.png"),
+  childWesley: m("child-wesley-1749.jpg"),
   childJackline: m("child-jackline-1427_25d8667d.png"),
   childBlessing: m("child-blessing-1690_78b3cf09.png"),
   childDaniel: m("child-daniel-1686_01234cba.png"),

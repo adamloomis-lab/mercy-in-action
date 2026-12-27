@@ -38,14 +38,14 @@ const sponsorTiers = [
     price: "$25/month",
     image: media.children2,
     text: "Covers school fees, meals, uniforms, and supplies for one elementary-age child at MCDC.",
-    link: give.sponsorElementary,
+    link: "/sponsor-a-child",
   },
   {
     title: "High School Sponsorship",
     price: "$35/month",
     image: media.universityScholarship,
     text: "Covers school fees, meals, uniforms and supplies for one junior high or high school student at MCDC.",
-    link: give.sponsorHighSchool,
+    link: "/sponsor-a-child",
   },
   {
     title: "Full Dorm Sponsorship",
@@ -188,7 +188,7 @@ export default function Give() {
                     <h3 className="text-lg font-bold">{t.title}</h3>
                     <p className="text-[#C9A84C] font-bold mt-1">{t.price}</p>
                     <p className="mt-2 text-[#555] leading-relaxed flex-1">{t.text}</p>
-                    <a href={t.link} target="_blank" rel="noopener noreferrer" className="btn-gold mt-5 self-start">
+                    <a href={t.link} {...(t.link.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })} className="btn-gold mt-5 self-start">
                       Sponsor Now
                     </a>
                   </div>

@@ -210,10 +210,10 @@ export default function KenyaMCDC() {
               </p>
             </div>
             <div className="mt-7 flex flex-wrap gap-4">
-              <a href={give.sponsorElementary} target="_blank" rel="noopener noreferrer" className="btn-gold">
+              <a href="/sponsor-a-child" className="btn-gold">
                 Sponsor Elementary ($25/mo)
               </a>
-              <a href={give.sponsorHighSchool} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+              <a href="/sponsor-a-child" className="btn-secondary">
                 Sponsor High School ($35/mo)
               </a>
             </div>
